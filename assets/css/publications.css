@@ -1,0 +1,80 @@
+/* Publication entries. Colors come from the Chirpy theme variables, so light/dark mode just works. */
+
+/* Three text sizes only: title 1.08rem (same as the page body), reading text .95rem, UI/code .85rem */
+.pubs { --pub-fs-title: 1.08rem; --pub-fs-text: .95rem; --pub-fs-ui: .85rem; }
+
+/* Each entry sits in its own card */
+.pub { margin: 0 0 1.25rem; padding: 1.25rem 1.4rem; background: var(--card-bg); border: 1px solid var(--main-border-color);
+       border-radius: 10px; box-shadow: 0 1px 3px rgba(0, 0, 0, .04); transition: box-shadow .2s ease, border-color .2s ease; }
+.pub:hover { box-shadow: 0 4px 14px rgba(0, 0, 0, .08); }
+@media (max-width: 575px) { .pub { padding: 1rem; } }
+.pub p { margin: 0; }
+.pub-authors { font-size: var(--pub-fs-text); line-height: 1.5; color: var(--text-muted-color); }
+.pub-authors strong { color: var(--heading-color); font-weight: 700; }
+.pub-title { font-size: var(--pub-fs-title); font-weight: 600; line-height: 1.4; margin: .2rem 0 .25rem !important; }
+.pub-title a { color: var(--heading-color); border-bottom: none !important; }
+.pub-venue a { color: inherit; border-bottom: none !important; text-decoration: underline; text-decoration-thickness: 1px;
+               text-underline-offset: .22em; text-decoration-color: var(--main-border-color); transition: color .15s, text-decoration-color .15s; }
+.pub-venue a:hover { color: var(--link-color); text-decoration-color: var(--link-color); }
+.pub-title a:hover { color: var(--link-color); }
+.pub-venue { color: var(--text-muted-color); font-size: var(--pub-fs-text); font-style: italic; line-height: 1.45; margin-bottom: .7rem !important; }
+
+.pub-btns { display: flex; flex-wrap: wrap; gap: .5rem; }
+.pub-btn { display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; font: inherit; font-size: var(--pub-fs-ui);
+           line-height: 1.4; text-decoration: none !important; color: var(--text-color); }
+.pub-btn i { font-size: .8em; }
+.pub-chev { transition: transform .2s; }
+.pub-btn[aria-expanded="true"] .pub-chev { transform: rotate(180deg); }
+
+.pub-panel { margin-top: .8rem; font-size: var(--pub-fs-text); line-height: 1.55; color: var(--text-color); text-align: left; hyphens: none; text-wrap: pretty; }
+.pub-panel[hidden] { display: none; }
+.pub-panel pre { margin: 0; padding: 0; background: none; white-space: pre-wrap; word-break: break-word; text-align: left;
+                 font-size: var(--pub-fs-ui); line-height: 1.55; color: var(--text-color); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.pub-pane { display: none; }
+.pub-pane.active { display: block; }
+.pub-pane[data-pane="cit"] pre { font-family: inherit; font-size: var(--pub-fs-text); line-height: 1.55; }
+
+.pub-tabs { display: flex; gap: .9rem; margin-bottom: .6rem; border-bottom: 1px solid var(--main-border-color); }
+.pub-tab { background: none; border: none; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: .15rem .1rem;
+           font: inherit; font-size: var(--pub-fs-ui); color: var(--text-muted-color); cursor: pointer; }
+.pub-tab:hover { color: var(--text-color); }
+.pub-tab.active { color: var(--link-color); border-bottom-color: var(--link-color); font-weight: 600; }
+
+.pub-copy { cursor: pointer; font: inherit; font-size: var(--pub-fs-ui); display: inline-flex; align-items: center; gap: .35rem; }
+
+/* ---------- buttons and dropdown boxes ---------- */
+.pubs .pub .pub-btn { border: 1px solid var(--btn-border-color); border-radius: 6px; padding: .25rem .8rem; background: transparent; }
+.pubs .pub .pub-btn:hover, .pubs .pub .pub-btn[aria-expanded="true"] { border-color: var(--link-color); color: var(--link-color); }
+.pubs .pub-panel { background: var(--main-bg); border: 1px solid var(--main-border-color); border-radius: 8px; padding: 1rem 1.2rem; position: relative; }
+.pubs .pub-cite pre { padding-right: 6rem; }
+.pubs .pub-copy { position: absolute; top: .55rem; right: .6rem; border: 1px solid var(--btn-border-color); background: var(--card-bg);
+                    color: var(--text-color); border-radius: 6px; padding: .15rem .5rem; }
+.pubs .pub-copy:hover { border-color: var(--link-color); color: var(--link-color); }
+
+/* Figure strip under the venue: only rendered when an entry has `images`, so other entries take no extra space.
+   Each figure grows in proportion to its aspect ratio (--ar), so all figures in a row share one height and the
+   row fills the column. Height is capped at 240px; a single figure stays at its natural proportions, left-aligned. */
+.pub-figs { display: flex; gap: .75rem; margin: .2rem 0 1rem; }
+.pub-fig { flex: var(--ar) 1 0; min-width: 0; max-width: calc(var(--ar) * 240px); display: block; line-height: 0; background: #fff;
+           border-radius: 8px; overflow: hidden; cursor: zoom-in;
+           box-shadow: 0 0 0 1px var(--main-border-color), 0 2px 8px rgba(0, 0, 0, .06);
+           transition: transform .2s ease, box-shadow .2s ease; }
+.pubs .pub a.pub-fig { border-bottom: none; }
+.pub-fig:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--link-color), 0 6px 16px rgba(0, 0, 0, .14); }
+.pub-fig img { width: 100%; height: auto; display: block; margin: 0; }
+@media (max-width: 575px) { .pub-figs { flex-direction: column; } .pub-fig { max-width: none; } }
+/* white figures are softened a little on the dark theme */
+html[data-mode="dark"] .pub-fig img { filter: brightness(.9); }
+@media (prefers-color-scheme: dark) { html:not([data-mode]) .pub-fig img { filter: brightness(.9); } }
+
+/* Click-to-enlarge overlay */
+.pub-lightbox { position: fixed; inset: 0; z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center;
+                gap: .8rem; padding: 1.5rem; background: rgba(0, 0, 0, .82); cursor: zoom-out; }
+.pub-lightbox img { max-width: min(96vw, 1100px); max-height: 80vh; background: #fff; border-radius: 6px; }
+.pub-lightbox p { max-width: min(96vw, 800px); margin: 0; color: #ddd; font-size: .9rem; text-align: center; }
+
+/* BibTeX keeps its line structure: scroll sideways instead of wrapping mid-entry */
+.pub-panel pre.pub-bib { white-space: pre; overflow-x: auto; word-break: normal; padding-bottom: .3rem; }
+
+/* Abstract is justified (no hyphenation). Citation and BibTeX stay left-aligned. */
+.pub-panel[id^="abs-"] { text-align: justify; hyphens: none; }

@@ -1,0 +1,50 @@
+<link rel="stylesheet" href="{{ '/assets/css/publications.css' | relative_url }}">
+<div class="pubs" id="pubs">
+{%- capture me %}<strong>{{ site.social.name }}</strong>{% endcapture -%}
+{%- for item in page.publications -%}
+{%- assign pub = item | enrich_pub -%}
+{%- assign n = forloop.index -%}
+<div class="pub">
+<p class="pub-authors">{{ pub.authors | escape | replace: site.social.name, me }} ({{ pub.year }})</p>
+<p class="pub-title"><a href="{{ pub.url }}" target="_blank" rel="noopener">{{ pub.title }}</a></p>
+<p class="pub-venue">{% if pub.venue_url %}<a href="{{ pub.venue_url }}" target="_blank" rel="noopener">{{ pub.venue }}</a>{% else %}{{ pub.venue }}{% endif %}</p>
+{%- if pub.images and pub.images.size > 0 %}
+<div class="pub-figs">
+{%- for img in pub.images %}
+{%- assign ar = img.width | times: 1.0 | divided_by: img.height | round: 3 -%}
+<a class="pub-fig" style="--ar: {{ ar }}" href="{{ img.src | relative_url }}" target="_blank" rel="noopener"><img src="{{ img.src | relative_url }}" width="{{ img.width }}" height="{{ img.height }}" alt="{{ img.alt | escape }}" loading="lazy"></a>
+{%- endfor %}
+</div>
+{%- endif %}
+<div class="pub-btns">
+{%- if pub.abstract %}
+<button type="button" class="pub-btn" data-target="abs-{{ n }}" aria-expanded="false" aria-controls="abs-{{ n }}"><i class="fas fa-align-left"></i>Abstract<i class="fas fa-chevron-down pub-chev"></i></button>
+{%- endif %}
+{%- if pub.pdf %}
+<a class="pub-btn" href="{{ pub.pdf }}" download target="_blank" rel="noopener"><i class="fas fa-download"></i>PDF</a>
+{%- endif %}
+{%- if pub.code %}
+<a class="pub-btn" href="{{ pub.code }}" target="_blank" rel="noopener"><i class="fas fa-code"></i>Code</a>
+{%- endif %}
+{%- if pub.bibtex or pub.citation %}
+<button type="button" class="pub-btn" data-target="cite-{{ n }}" aria-expanded="false" aria-controls="cite-{{ n }}"><i class="fas fa-quote-right"></i>Cite<i class="fas fa-chevron-down pub-chev"></i></button>
+{%- endif %}
+</div>
+{%- if pub.abstract %}
+<div class="pub-panel" id="abs-{{ n }}" hidden>{{ pub.abstract | escape }}</div>
+{%- endif %}
+{%- if pub.bibtex or pub.citation %}
+<div class="pub-panel pub-cite" id="cite-{{ n }}" hidden>
+<div class="pub-tabs" role="tablist">
+<button type="button" class="pub-tab active" data-pane="cit" role="tab">Citation</button>
+<button type="button" class="pub-tab" data-pane="bib" role="tab">BibTeX</button>
+</div>
+<div class="pub-pane active" data-pane="cit"><pre class="pub-cit">{{ pub.citation | escape }}</pre></div>
+<div class="pub-pane" data-pane="bib"><pre class="pub-bib">{{ pub.bibtex | strip | escape }}</pre></div>
+<button type="button" class="pub-copy"><i class="far fa-copy"></i><span>Copy citation</span></button>
+</div>
+{%- endif %}
+</div>
+{%- endfor %}
+</div>
+<script src="{{ '/assets/js/publications.js' | relative_url }}"></script>
