@@ -6,6 +6,9 @@
 {%- assign n = forloop.index -%}
 <div class="pub">
 <p class="pub-authors">{{ pub.authors | escape | replace: site.social.name, me }} ({{ pub.year }})</p>
+{%- if pub.equal_note %}
+<p class="pub-note">* {{ pub.equal_note }}</p>
+{%- endif %}
 <p class="pub-title"><a href="{{ pub.url }}" target="_blank" rel="noopener">{{ pub.title }}</a></p>
 <p class="pub-venue">{% if pub.venue_url %}<a href="{{ pub.venue_url }}" target="_blank" rel="noopener">{{ pub.venue }}</a>{% else %}{{ pub.venue }}{% endif %}</p>
 {%- if pub.images and pub.images.size > 0 %}

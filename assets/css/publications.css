@@ -11,6 +11,7 @@
 .pub p { margin: 0; }
 .pub-authors { font-size: var(--pub-fs-text); line-height: 1.5; color: var(--text-muted-color); }
 .pub-authors strong { color: var(--heading-color); font-weight: 700; }
+.pub-note { font-size: var(--pub-fs-ui); color: var(--text-muted-color); font-style: italic; margin-top: .1rem !important; }
 .pub-title { font-size: var(--pub-fs-title); font-weight: 600; line-height: 1.4; margin: .2rem 0 .25rem !important; }
 .pub-title a { color: var(--heading-color); border-bottom: none !important; }
 .pub-venue a { color: inherit; border-bottom: none !important; text-decoration: underline; text-decoration-thickness: 1px;

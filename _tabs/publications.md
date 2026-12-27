@@ -17,11 +17,29 @@ order: 3
 #   code:       Code button (repository link)
 #   images:     figure row under the venue (src, alt, width, height in pixels)
 #   venue_url:  makes the venue a link
+#   equal_contribution:  number of first authors marked * ("Equal contribution"), e.g. 3
 #
 # Optional overrides. Only needed to replace what the BibTeX gives:
 #   title, authors, year, venue, url, abstract, citation
 # ───────────────────────────────────────────────────────────────────────────
 publications:
+  - pdf: https://arxiv.org/pdf/2612.32677
+    code: https://github.com/AI-for-Infrastructure-Management/imp-act
+    equal_contribution: 3
+    venue: arXiv preprint
+    bibtex: |
+      @article{hettegger2026impact,
+        title         = {{IMP-act}: {JAX}-Accelerated Multi-Agent Reinforcement Learning Benchmarks for Scaling Infrastructure Management Planning},
+        author        = {Hettegger, Daniel and Bhustali, Prateek and Morato, Pablo G. and Metwally, Ziead and Koutas, Daniel and Arcieri, Giacomo and Hlaing, Nandar and Bhattacharya, Ashmita and Straub, Daniel and Papakonstantinou, Konstantinos G. and Andriotis, Charalampos P.},
+        journal       = {arXiv preprint arXiv:2612.32677},
+        year          = {2026},
+        eprint        = {2612.32677},
+        archivePrefix = {arXiv},
+        primaryClass  = {cs.LG},
+        url           = {https://arxiv.org/abs/2612.32677},
+        abstract      = {Infrastructure management planning (IMP) poses significant challenges for multi-agent reinforcement learning (MARL) due to the complexity of system-level interactions among components, large-scale decision domains, and global signals in objectives and constraints. Existing MARL environments rarely capture all these aspects systematically at the scale necessary for real-world implementation. To address this gap, we introduce IMP-act, a suite of multi-agent environments that model the interaction between maintenance actions and traffic dynamics in multi-component transportation networks under global budget constraints. Implemented in JAX, our environments achieve up to 90x speedup in training time compared to their equivalent NumPy/PyTorch implementations, enabling efficient experimentation at scale. We leverage this computational efficiency to benchmark state-of-the-art MARL algorithms against expert-based heuristic baselines in environments with up to 178 agents. Our results show that MARL methods can outperform the heuristic baselines, especially when agents need to coordinate maintenance actions under finite budgets. However, as the environment size increases, MARL algorithms exhibit greater performance variability and sometimes converge to suboptimal policies. To further examine the limitations exhibited by MARL policies, we introduce a budget-aware action-selection strategy that prioritizes local maintenance actions when the cost of a proposed joint action exceeds the available global budget. This budget-aware policy generally results in higher expected returns compared to the evaluated MARL policies, underscoring remaining challenges and the need for methodological advances in multi-agent learning, particularly under global constraints and network-wide interdependencies. The IMP-act benchmark suite is publicly available at https://github.com/AI-for-Infrastructure-Management/imp-act.}
+      }
+
   - pdf: https://doi.org/10.1016/j.ress.2026.113536
     code: https://github.com/prateekbhustali/price-of-decentralization
     venue_url: https://www.sciencedirect.com/journal/reliability-engineering-and-system-safety

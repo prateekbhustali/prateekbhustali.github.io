@@ -29,7 +29,14 @@ module Jekyll
       doi     = clean(f['doi'])&.sub(%r{\Ahttps?://(dx\.)?doi\.org/}i, '') || (bib[:key] =~ %r{\A10\.\d{4,}/} ? bib[:key] : nil)
       link    = doi ? "https://doi.org/#{doi}" : clean(f['url'])
 
-      pub['authors']  ||= join_names(authors.map { |a| display_name(a) })
+      names = authors.map { |a| display_name(a) }
+      # `equal_contribution: 3` puts a * after the first three authors and sets `equal_note` for the template
+      n_equal = pub['equal_contribution'].to_i
+      if n_equal.positive?
+        names = names.each_with_index.map { |nm, i| i < n_equal ? "#{nm}*" : nm }
+        pub['equal_note'] ||= 'Equal contribution'
+      end
+      pub['authors']  ||= join_names(names)
       pub['year']     ||= year
       pub['title']    ||= title
       pub['venue']    ||= venue
@@ -52,6 +59,7 @@ module Jekyll
 
       fields = {}
       spans = {}
+      names = {}
       i = m.end(0)
       n = src.length
       loop do
@@ -68,9 +76,10 @@ module Jekyll
         i += 1 while i < n && src[i] =~ /[ \t]/
         i += 1 if i < n && src[i] == ','
         fields[name] = value
+        names[name] = fm[1]
         spans[name] = [start, i]
       end
-      { type: m[1].downcase, raw_type: m[1], key: m[2], fields: fields, spans: spans }
+      { type: m[1].downcase, raw_type: m[1], key: m[2], fields: fields, spans: spans, names: names }
     end
 
     def read_value(src, i)
@@ -111,8 +120,9 @@ module Jekyll
     #   }
     def format_bibtex(bib, skip: [])
       rows = bib[:fields].reject { |name, _| skip.include?(name) }
-      width = rows.keys.map(&:length).max.to_i
-      lines = rows.map { |name, value| "  #{name.ljust(width)} = {#{value.gsub(/\s+/, ' ').strip}}" }
+      label = ->(name) { bib[:names][name] || name }
+      width = rows.keys.map { |n| label.(n).length }.max.to_i
+      lines = rows.map { |name, value| "  #{label.(name).ljust(width)} = {#{value.gsub(/\s+/, ' ').strip}}" }
       "@#{bib[:raw_type]}{#{bib[:key]},\n#{lines.join(",\n")}\n}"
     end
 
